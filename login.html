@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiagnAI — Sign In</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,500&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f5f5f0;
+  --surface:  #ffffff;
+  --surface2: #f8f8f4;
+  --border:   #d8d6cc;
+  --border2:  #e4e2d8;
+  --teal:     #0d8a7c;
+  --teal2:    #0a6e63;
+  --teal-soft:rgba(13,138,124,0.10);
+  --sage:     #5a7a6a;
+  --red:      #c0392b;
+  --green:    #2d7a4f;
+  --text:     #1a1a18;
+  --text2:    #3d3d38;
+  --muted:    #6b6b64;
+  --muted2:   #9a9a90;
+  --serif:    'Fraunces', Georgia, serif;
+  --sans:     'DM Sans', sans-serif;
+  --mono:     'JetBrains Mono', monospace;
+  --shadow:   0 8px 40px rgba(26,26,24,0.10);
+  --shadow-xl:0 24px 64px rgba(26,26,24,0.14);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--sans); min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Background */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 85% 15%, rgba(13,138,124,0.09) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 60% at 10% 85%, rgba(90,122,106,0.06) 0%, transparent 55%),
+    linear-gradient(160deg, #eeede6 0%, #f5f5f0 50%, #f2f1eb 100%);
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: linear-gradient(rgba(13,138,124,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(13,138,124,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+}
+
+.auth-page { position: relative; z-index: 1; width: 100%; padding: 40px 20px; display: flex; align-items: center; justify-content: center; }
+.auth-container { width: 100%; max-width: 460px; }
+
+/* Logo */
+.auth-logo { text-align: center; margin-bottom: 32px; }
+.auth-logo-mark {
+  width: 62px; height: 62px; border-radius: 18px;
+  background: linear-gradient(145deg, #0a6e63, #0d8a7c);
+  display: flex; align-items: center; justify-content: center; font-size: 28px;
+  box-shadow: 0 6px 26px rgba(13,138,124,0.30), inset 0 1px 0 rgba(255,255,255,0.2);
+  margin: 0 auto 16px; position: relative; overflow: hidden;
+}
+.auth-logo-mark::after {
+  content: ''; position: absolute; top:-50%; left:-50%; width:200%; height:200%;
+  background:linear-gradient(45deg,transparent 40%,rgba(255,255,255,0.22) 50%,transparent 60%);
+  animation: shimmer 4s ease-in-out infinite;
+}
+@keyframes shimmer{0%,100%{transform:translateX(-100%)}50%{transform:translateX(100%)}}
+.auth-logo-text { font-family: var(--serif); font-size: 2.1rem; font-weight: 900; color: var(--text); line-height: 1; }
+.auth-logo-text b { color: var(--teal); }
+.auth-logo-sub  { font-family: var(--mono); font-size: 0.58rem; color: var(--muted); letter-spacing: 2.2px; text-transform: uppercase; margin-top: 4px; }
+
+/* Card */
+.auth-card {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 22px; padding: 36px 32px;
+  box-shadow: var(--shadow-xl); position: relative; overflow: hidden;
+}
+.auth-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
+  background: linear-gradient(90deg, transparent 0%, #0d8a7c 35%, #5a7a6a 65%, transparent 100%);
+}
+
+/* Tabs */
+.auth-tabs {
+  display: flex; gap: 4px; margin-bottom: 28px;
+  background: var(--surface2); border-radius: 12px; padding: 4px;
+  border: 1px solid var(--border2);
+}
+.auth-tab {
+  flex: 1; padding: 10px; border: none; border-radius: 9px;
+  background: transparent; color: var(--muted);
+  font-family: var(--sans); font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+}
+.auth-tab.active {
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  color: #fff; box-shadow: 0 3px 12px rgba(13,138,124,0.28);
+}
+
+/* Form */
+.auth-form { display: flex; flex-direction: column; gap: 17px; }
+.auth-field label {
+  display: block; font-size: 0.64rem; color: var(--muted);
+  font-family: var(--mono); text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 6px;
+}
+.auth-field input, .auth-field select {
+  width: 100%; background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: 11px; padding: 12px 15px; color: var(--text);
+  font-family: var(--sans); font-size: 0.93rem; font-weight: 500;
+  outline: none; transition: all 0.2s; appearance: none;
+}
+.auth-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6b64' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-color: var(--surface2); padding-right: 36px;
+}
+.auth-field input:focus, .auth-field select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+.auth-field input::placeholder { color: var(--muted2); }
+.auth-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+
+/* Password strength */
+.pw-strength { margin-top: 7px; }
+.pw-bar { height: 4px; background: var(--border2); border-radius: 2px; overflow: hidden; margin-bottom: 4px; }
+.pw-fill { height: 100%; border-radius: 2px; transition: width 0.3s, background 0.3s; }
+.pw-label { font-size: 0.62rem; color: var(--muted); font-family: var(--mono); }
+
+/* Button */
+.auth-btn {
+  padding: 14px; width: 100%;
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  color: #fff; font-family: var(--sans); font-weight: 800; font-size: 0.97rem;
+  border: none; border-radius: 12px; cursor: pointer;
+  box-shadow: 0 4px 18px rgba(13,138,124,0.30); transition: all 0.24s; margin-top: 5px;
+}
+.auth-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(13,138,124,0.40); }
+.auth-btn:active { transform: translateY(0); }
+.auth-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* Divider */
+.auth-divider { display: flex; align-items: center; gap: 12px; color: var(--muted2); font-size: 0.71rem; margin: 4px 0; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border2); }
+
+/* Messages */
+.auth-msg { padding: 10px 14px; border-radius: 9px; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; display: none; }
+.auth-msg.error   { background: rgba(192,57,43,0.08); border: 1.5px solid rgba(192,57,43,0.25); color: #9b2b1f; }
+.auth-msg.success { background: rgba(45,122,79,0.08); border: 1.5px solid rgba(45,122,79,0.25); color: #1e5c34; }
+
+/* Footer */
+.auth-footer { text-align: center; margin-top: 20px; font-size: 0.78rem; color: var(--muted); }
+.auth-footer a { color: var(--teal); text-decoration: none; font-weight: 700; }
+.auth-footer a:hover { text-decoration: underline; }
+
+/* Privacy note */
+.privacy-note { text-align: center; margin-top: 18px; font-size: 0.68rem; color: var(--muted2); font-family: var(--mono); }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 26px; right: 26px;
+  background: var(--surface); border: 1.5px solid var(--teal);
+  border-radius: 11px; padding: 12px 18px; color: var(--text);
+  font-size: 0.85rem; z-index: 10000;
+  transform: translateY(90px); opacity: 0; transition: all 0.3s;
+  max-width: 290px; box-shadow: var(--shadow); font-weight: 600;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+@media (max-width: 500px) {
+  .auth-card { padding: 26px 20px; }
+  .auth-row  { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-container">
+
+    <div class="auth-logo">
+      <div class="auth-logo-mark">🧠</div>
+      <div class="auth-logo-text">Diagn<b>AI</b></div>
+      <div class="auth-logo-sub">Intelligent Health Reference</div>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="showTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register" onclick="showTab('register')">Register</button>
+      </div>
+
+      <div id="auth-msg" class="auth-msg"></div>
+
+      <!-- Login -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="auth-field">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Your password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="auth-btn" id="login-btn">Sign In →</button>
+      </form>
+
+      <!-- Register -->
+      <form id="register-form" class="auth-form" style="display:none;" onsubmit="handleRegister(event)">
+        <div class="auth-field">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="Your full name" required autocomplete="name">
+        </div>
+        <div class="auth-field">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="Minimum 6 characters" required autocomplete="new-password" oninput="updatePwStrength(this.value)">
+          <div class="pw-strength">
+            <div class="pw-bar"><div class="pw-fill" id="pw-fill" style="width:0%;background:#c0392b;"></div></div>
+            <div class="pw-label" id="pw-label"></div>
+          </div>
+        </div>
+        <div class="auth-row">
+          <div class="auth-field">
+            <label>Date of Birth</label>
+            <input type="date" id="reg-dob" autocomplete="bday">
+          </div>
+          <div class="auth-field">
+            <label>Gender</label>
+            <select id="reg-gender">
+              <option value="">Select…</option>
+              <option>Male</option><option>Female</option>
+              <option>Other</option><option>Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label>Blood Group (optional)</label>
+          <select id="reg-blood">
+            <option value="">Select…</option>
+            <option>A+</option><option>A−</option>
+            <option>B+</option><option>B−</option>
+            <option>AB+</option><option>AB−</option>
+            <option>O+</option><option>O−</option>
+          </select>
+        </div>
+        <button type="submit" class="auth-btn" id="reg-btn">Create Account →</button>
+      </form>
+
+      <div class="auth-divider">or</div>
+      <p class="auth-footer">
+        <span id="footer-text">Don't have an account?</span>
+        <a href="#" id="footer-link" onclick="showTab('register'); return false;">Register free</a>
+      </p>
+    </div>
+
+    <p class="privacy-note">🔒 Your data stays on this device only. No servers, no tracking.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const AUTH = {
+  getUsers() { try { return JSON.parse(localStorage.getItem('diagnai_users') || '[]'); } catch { return []; } },
+  saveUsers(u) { localStorage.setItem('diagnai_users', JSON.stringify(u)); },
+  getCurrentUser() { try { const id = sessionStorage.getItem('diagnai_session'); if (!id) return null; return this.getUsers().find(u => u.id === id) || null; } catch { return null; } },
+  setSession(u) { sessionStorage.setItem('diagnai_session', u.id); },
+  redirectIfLoggedIn() { if (this.getCurrentUser()) window.location.href = 'index.html'; },
+  register({ name, email, password, dob, gender, bloodGroup }) {
+    const users = this.getUsers();
+    if (users.find(u => u.email.toLowerCase() === email.toLowerCase().trim())) return { success:false, message:'This email is already registered. Please log in.' };
+    if (!name || name.trim().length < 2) return { success:false, message:'Please enter your full name (at least 2 characters).' };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { success:false, message:'Please enter a valid email address.' };
+    if (!password || password.length < 6) return { success:false, message:'Password must be at least 6 characters.' };
+    const user = { id:'u_'+Date.now()+'_'+Math.random().toString(36).slice(2,8), name:name.trim(), email:email.toLowerCase().trim(), passwordHash:this._hash(password), dob:dob||'', gender:gender||'', bloodGroup:bloodGroup||'', joinedAt:new Date().toISOString(), healthHistory:[] };
+    users.push(user); this.saveUsers(users); this.setSession(user);
+    return { success:true, user };
+  },
+  login({ email, password }) {
+    const users = this.getUsers(); const user = users.find(u => u.email === email.toLowerCase().trim());
+    if (!user) return { success:false, message:'No account found with this email.' };
+    if (user.passwordHash !== this._hash(password)) return { success:false, message:'Incorrect password. Please try again.' };
+    this.setSession(user); return { success:true, user };
+  },
+  _hash(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; } return 'h' + Math.abs(h).toString(36); }
+};
+
+function pwStrength(pw) {
+  let s = 0;
+  if (pw.length >= 8) s++; if (/[a-z]/.test(pw)) s++; if (/[A-Z]/.test(pw)) s++; if (/[0-9]/.test(pw)) s++; if (/[^a-zA-Z0-9]/.test(pw)) s++;
+  return { score:s, label:['','Weak','Fair','Good','Strong','Excellent'][s], color:['','#ef4444','#f97316','#eab308','#22c55e','#06b6d4'][s], pct:[0,20,40,60,80,100][s]+'%' };
+}
+
+AUTH.redirectIfLoggedIn();
+
+function showTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('login-form').style.display    = isLogin ? 'flex' : 'none';
+  document.getElementById('register-form').style.display = isLogin ? 'none' : 'flex';
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-register').classList.toggle('active', !isLogin);
+  document.getElementById('footer-text').textContent = isLogin ? "Don't have an account?" : "Already have an account?";
+  document.getElementById('footer-link').textContent = isLogin ? "Register free" : "Sign in";
+  document.getElementById('footer-link').setAttribute('onclick', `showTab('${isLogin ? 'register' : 'login'}'); return false;`);
+  hideMsg();
+}
+
+function showMsg(msg, type) {
+  const el = document.getElementById('auth-msg');
+  el.textContent = msg; el.className = 'auth-msg ' + type; el.style.display = 'block';
+}
+function hideMsg() { const el = document.getElementById('auth-msg'); el.style.display = 'none'; }
+
+function handleLogin(e) {
+  e.preventDefault(); hideMsg();
+  const btn = document.getElementById('login-btn');
+  btn.disabled = true; btn.textContent = 'Signing in…';
+  const result = AUTH.login({ email: document.getElementById('login-email').value, password: document.getElementById('login-password').value });
+  if (result.success) { showMsg('✅ Welcome back, ' + result.user.name + '!', 'success'); setTimeout(() => window.location.href = 'index.html', 800); }
+  else { showMsg('⚠️ ' + result.message, 'error'); btn.disabled = false; btn.textContent = 'Sign In →'; }
+}
+
+function handleRegister(e) {
+  e.preventDefault(); hideMsg();
+  const btn = document.getElementById('reg-btn');
+  btn.disabled = true; btn.textContent = 'Creating account…';
+  const result = AUTH.register({
+    name: document.getElementById('reg-name').value,
+    email: document.getElementById('reg-email').value,
+    password: document.getElementById('reg-password').value,
+    dob: document.getElementById('reg-dob').value,
+    gender: document.getElementById('reg-gender').value,
+    bloodGroup: document.getElementById('reg-blood').value
+  });
+  if (result.success) { showMsg('✅ Account created! Redirecting…', 'success'); setTimeout(() => window.location.href = 'index.html', 800); }
+  else { showMsg('⚠️ ' + result.message, 'error'); btn.disabled = false; btn.textContent = 'Create Account →'; }
+}
+
+function updatePwStrength(pw) {
+  const s = pwStrength(pw);
+  const fill = document.getElementById('pw-fill');
+  const label = document.getElementById('pw-label');
+  if (fill) { fill.style.width = s.pct; fill.style.background = s.color; }
+  if (label) { label.textContent = pw ? s.label : ''; label.style.color = s.color; }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+</script>
+</body>
+</html>
